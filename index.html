@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR Encode ⇄ Decode Portal</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <main class="container">
+
+    <!-- Header -->
+    <header class="top">
+      <h1>QR Encode ⇄ Decode Portal</h1>
+      <p class="note">Generate and decode QR codes with local history.</p>
+    </header>
+
+    <!-- Generate QR -->
+    <section class="card" id="generateCard">
+      <h2>Generate QR</h2>
+
+      <label for="urlInput">Enter link or text</label>
+      <input id="urlInput" type="url" placeholder="https://example.com or any text">
+
+      <div class="buttons">
+        <button id="genBtn" class="btn btn-primary" type="button">Create QR</button>
+        <button id="downloadBtn" class="btn" type="button" disabled>Download PNG</button>
+      </div>
+
+      <div class="preview" id="qrPreview" aria-live="polite">QR preview</div>
+      <p class="small">Data: <span id="qrData">—</span></p>
+    </section>
+
+    <!-- Decode QR -->
+    <section class="card" id="decodeCard">
+      <h2>Decode QR</h2>
+
+      <label for="fileInput">Upload QR image</label>
+      <input id="fileInput" type="file" accept="image/*">
+
+      <div class="buttons">
+        <button id="decodeBtn" class="btn btn-primary" type="button">Decode</button>
+      </div>
+
+      <p class="small">Result: <span id="decodedText">—</span></p>
+
+      <!-- Canvas for decoding -->
+      <canvas id="hiddenCanvas" style="display:none;"></canvas>
+    </section>
+
+    <!-- History -->
+    <section class="card" id="historyCard">
+      <h2>History</h2>
+
+      <p class="small">Saved on this device using Local Storage.</p>
+
+      <div class="buttons">
+        <button id="clearHistoryBtn" class="btn btn-ghost" type="button">Clear History</button>
+      </div>
+
+      <ul id="historyList" class="history-list" aria-live="polite"></ul>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="card" id="contactFormCard">
+      <h2>Contact / Feedback</h2>
+
+      <form id="contactForm">
+        <label for="nameInput">Name</label>
+        <input type="text" id="nameInput" required>
+
+        <label for="emailInput">Email</label>
+        <input type="email" id="emailInput" required>
+
+        <label for="messageInput">Message</label>
+        <textarea id="messageInput" rows="3" required></textarea>
+
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+
+      <p id="formStatus" class="small"></p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="foot">
+      <p>Author: Student • Date: <!-- submission date --></p>
+    </footer>
+
+  </main>
+
+  <!-- Libraries -->
+  <script src="libs/qrcode.min.js"></script>
+  <script src="libs/jsQR.min.js"></script>
+
+  <!-- Main Script -->
+  <script src="app.js"></script>
+
+</body>
+</html>
